@@ -1,10 +1,18 @@
 package api.service;
 
-import api.model.XmlFile;
+import api.dto.XmlFileDto;
+import org.springframework.web.multipart.MultipartFile;
+import org.w3c.dom.Document;
 
-import javax.swing.text.Document;
+import javax.xml.stream.XMLStreamException;
+import java.io.InputStream;
+
 
 public interface XmlService {
 
-    XmlFileDto GetRequest(Document document);
+    XmlFileDto getAndSaveRequest(MultipartFile xmlFile);
+
+    String getRequest();
+
+    String processGetRequestResult(InputStream xmlInputStream) throws XMLStreamException;
 }
