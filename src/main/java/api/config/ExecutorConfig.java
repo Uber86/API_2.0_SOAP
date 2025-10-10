@@ -11,7 +11,6 @@ public class ExecutorConfig {
 
     @Bean(destroyMethod = "shutdown")
     public ScheduledExecutorService scheduledExecutorService() {
-
         return Executors.newSingleThreadScheduledExecutor();
     }
 }
