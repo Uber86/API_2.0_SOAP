@@ -25,7 +25,6 @@ public class XmlFileDto {
         this.xml = xml;
     }
 
-
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
