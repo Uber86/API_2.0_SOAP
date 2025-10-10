@@ -9,14 +9,12 @@ public class XmlFileDto {
 
     private Document xml;
 
-//    private String parsedContent;
 
     public XmlFileDto() {
     }
 
     public XmlFileDto(Document xml) {
         this.xml = xml;
-//        this.parsedContent = parsedContent;
     }
 
     public Document getXml() {
@@ -27,13 +25,6 @@ public class XmlFileDto {
         this.xml = xml;
     }
 
-//    public String getParsedContent() {
-//        return parsedContent;
-//    }
-//
-//    public void setParsedContent(String parsedContent) {
-//        this.parsedContent = parsedContent;
-//    }
 
     @Override
     public boolean equals(Object o) {

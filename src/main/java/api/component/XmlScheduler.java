@@ -9,6 +9,10 @@ import org.springframework.stereotype.Component;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
+/**
+ * Класс XmlScheduler компонент для автоматического запроса через n-ое количество времени
+ * by Ostrovskiy S.S.
+ */
 @Component
 public class XmlScheduler {
 

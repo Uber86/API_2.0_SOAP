@@ -1,6 +1,7 @@
 package api.service;
 
 import api.dto.XmlFileDto;
+import api.dto.XmlFileRequestDto;
 import org.springframework.web.multipart.MultipartFile;
 import org.w3c.dom.Document;
 
@@ -10,9 +11,10 @@ import java.io.InputStream;
 
 public interface XmlService {
 
-    XmlFileDto getAndSaveRequest(MultipartFile xmlFile);
+    XmlFileRequestDto getAndSaveRequest(MultipartFile xmlFile);
 
     String getRequest();
 
-    String processGetRequestResult(InputStream xmlInputStream) throws XMLStreamException;
+    void sendPendingResult();
+//    String processGetRequestResult(InputStream xmlInputStream) throws XMLStreamException;
 }

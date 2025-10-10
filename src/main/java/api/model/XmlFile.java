@@ -7,6 +7,10 @@ import org.hibernate.type.SqlTypes;
 
 import java.util.Objects;
 
+/**
+ * Класс XmlFile сущность для приема и сохранения xml файлов
+ * by Ostrovskiy S.S.
+ */
 @Entity
 @Table(name = "xml_files")
 public class XmlFile {
@@ -23,13 +27,17 @@ public class XmlFile {
     @JoinColumn(name = "user_id")
     private User user;
 
+    @OneToOne(mappedBy = "xmlFile", cascade = CascadeType.ALL, orphanRemoval = true)
+    private RequestResult requestResult;
+
     public XmlFile() {
     }
 
-    public XmlFile(Long id, String document, User user) {
+    public XmlFile(Long id, String document, User user, RequestResult requestResult) {
         this.id = id;
         this.document = document;
         this.user = user;
+        this.requestResult = requestResult;
     }
 
     public Long getId() {
@@ -56,24 +64,33 @@ public class XmlFile {
         this.user = user;
     }
 
+    public RequestResult getRequestResult() {
+        return requestResult;
+    }
+
+    public void setRequestResult(RequestResult requestResult) {
+        this.requestResult = requestResult;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
-        XmlFile xmlFile = (XmlFile) o;
-        return Objects.equals(id, xmlFile.id) && Objects.equals(document, xmlFile.document) && Objects.equals(user, xmlFile.user);
+        XmlFile file = (XmlFile) o;
+        return Objects.equals(id, file.id) && Objects.equals(document, file.document) && Objects.equals(user, file.user) && Objects.equals(requestResult, file.requestResult);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, document, user);
+        return Objects.hash(id, document, user, requestResult);
     }
 
     @Override
     public String toString() {
         return "XmlFile{" +
                 "id=" + id +
-                ", document=" + document +
+                ", document='" + document + '\'' +
                 ", user=" + user +
+                ", requestResult=" + requestResult +
                 '}';
     }
 }
