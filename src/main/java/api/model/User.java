@@ -1,31 +1,38 @@
 package api.model;
 
 import api.enums.Role;
+import jakarta.persistence.*;
 
 import java.util.List;
 import java.util.Objects;
 
+@Entity
+@Table(name = "users")
 public class User {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "client_surname")
     private String clientSurname;
-
+    @Column(name = "client_name")
     private String clientName;
-
+    @Column(name = "client_second_name")
     private String clientSecondName;
 
     private String email;
-
+    @Column(name = "username")
     private String username;
 
     private String phone;
 
     private String password;
-
+    @Enumerated(EnumType.STRING)
     private Role role;
 
-    private List<XmlFile> XmlFile;
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<XmlFile> xmlFiles;
 
     public User() {
     }
@@ -40,7 +47,7 @@ public class User {
         this.phone = phone;
         this.password = password;
         this.role = role;
-        XmlFile = xmlFile;
+        xmlFiles = xmlFile;
     }
 
     public Long getId() {
@@ -115,23 +122,23 @@ public class User {
         this.role = role;
     }
 
-    public List<XmlFile> getXmlFile() {
-        return XmlFile;
+    public List<XmlFile> getXmlFiles() {
+        return xmlFiles;
     }
 
-    public void setXmlFile(List<XmlFile> xmlFile) {
-        XmlFile = xmlFile;
+    public void setXmlFiles(List<XmlFile> xmlFiles) {
+        this.xmlFiles = xmlFiles;
     }
 
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         User user = (User) o;
-        return Objects.equals(id, user.id) && Objects.equals(clientSurname, user.clientSurname) && Objects.equals(clientName, user.clientName) && Objects.equals(clientSecondName, user.clientSecondName) && Objects.equals(email, user.email) && Objects.equals(username, user.username) && Objects.equals(phone, user.phone) && Objects.equals(password, user.password) && role == user.role && Objects.equals(XmlFile, user.XmlFile);
+        return Objects.equals(id, user.id) && Objects.equals(clientSurname, user.clientSurname) && Objects.equals(clientName, user.clientName) && Objects.equals(clientSecondName, user.clientSecondName) && Objects.equals(email, user.email) && Objects.equals(username, user.username) && Objects.equals(phone, user.phone) && Objects.equals(password, user.password) && role == user.role && Objects.equals(xmlFiles, user.xmlFiles);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, clientSurname, clientName, clientSecondName, email, username, phone, password, role, XmlFile);
+        return Objects.hash(id, clientSurname, clientName, clientSecondName, email, username, phone, password, role, xmlFiles);
     }
 }
